@@ -11,7 +11,7 @@ class Solution {
 
                 int idx = t.indexOf("#");
                 String token = t.substring(0,idx);
-                int key = Integer.valueOf(t.substring(idx+1)) % 26;
+                int key = Integer.parseInt(t.substring(idx+1)) % 26;
 
                 for(int i=0;i<idx;i++){
                     if(((int)t.charAt(i) - key) < 97)sb.append((char)((int)t.charAt(i) + (26-key)));
