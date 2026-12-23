@@ -1,39 +1,38 @@
 class Solution {
-   
     public boolean isBipartite(int[][] graph) {
+        
         int n = graph.length;
-        int m = graph[0].length;
 
-        char[] set = new char[n];
+        int[] col = new int[n];
+
 
         for(int i=0;i<n;i++){
-                if(set[i] == 0){
-                if(!bfs(i , set ,graph)) return false;
-                }
+            if(col[i] == 0){
+                if(!bfs(i , graph , col))return false;
+            }
         }
 
         return true;
     }
 
-    public boolean bfs(int i , char[] set ,int[][] graph){
-        if(set[i] == 0) set[i] = 'A';
+    public boolean bfs(int i, int[][] graph , int[] col){
+
+        col[i] = 1;
 
         Queue<Integer> q = new LinkedList<>();
 
         q.add(i);
-        while(q.size() > 0){
-            int vertex = q.poll();
 
-            for(int j=0;j<graph[vertex].length;j++){
-                if(set[graph[vertex][j]] == 0 && set[vertex] == 'A'){
-                    set[graph[vertex][j]] = 'B';
-                    q.add(graph[vertex][j]);
+        while(!q.isEmpty()){
+            int node = q.poll();
+
+            for(int el : graph[node]){
+                if(col[el] == 0){
+                    if(col[node] == 1)col[el] = 2;
+                    if(col[node] == 2)col[el] = 1;
+                    q.add(el);
                 }
-                else if(set[graph[vertex][j]] == 0 && set[vertex] == 'B'){
-                    set[graph[vertex][j]] = 'A';
-                    q.add(graph[vertex][j]);
-                }
-                else if(set[graph[vertex][j]] != 0 && set[vertex] == set[graph[vertex][j]])return false;
+                else if(col[el] == col[node])return false;
             }
         }
         return true;
