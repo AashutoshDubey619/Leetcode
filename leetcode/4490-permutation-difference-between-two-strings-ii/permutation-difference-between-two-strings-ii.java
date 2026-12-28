@@ -19,7 +19,7 @@ class Solution {
                 int i = 0;
                 char c = key.charAt(0);
 
-                while(map.containsKey(c + "s") && i < map.get(c + "s").size()){
+                while(i < map.get(c + "s").size()){
                     cost += Math.abs(map.get(c + "s").get(i) - map.get(c + "t").get(i));
                     i++;
                 }
